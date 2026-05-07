@@ -1,0 +1,97 @@
+  <DOCTYPE html>
+     <html lang="en">
+    <head>
+        <link rel="stylesheet" href="Design.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    </head>
+    <body>
+        <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>Health Spectrum</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active" data-page="home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="symptoms.html" class="nav-link" data-page="symptom-checker">Disease Identifier</a>
+                </li>
+                <li class="nav-item">
+                    <a href="MH.html" class="nav-link" data-page="mental-health">Mental Health</a>
+                </li>
+                <li class="nav-item">
+                    <a href="Diet and Exercise.html" class="nav-link" data-page="diet-exercise">Diet & Exercise</a>
+                </li>
+                <li class="nav-item">
+                    <a href="About.html" class="nav-link" data-page="about">About Us</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <main class="main-content">
+     
+   <!-- Login Section -->
+    <section class="login-section">
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <p>Your health journey continues here</p>
+
+            <form id="loginForm" method="POST">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="login-btn">Login</button>
+
+                <div class="extra-links">
+                    <a href="#">Forgot Password?</a>
+                    <span>|</span>
+                    <a href="login2.html">Create Account</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    </body>
+</html>
+<script>
+(function() {
+  var form = document.getElementById('loginForm') || document.querySelector('form');
+  if (!form) return;
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    var email    = form.querySelector('[name="email"]').value;
+    var password = form.querySelector('[name="password"]').value;
+    try {
+      var res  = await fetch('/auth/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email, password})
+      });
+      var data = await res.json();
+      if (data.success) {
+        localStorage.setItem('hs_logged_in',   '1');
+        localStorage.setItem('hs_user_email',  data.email);
+        localStorage.setItem('hs_user_name',   data.fullname);
+        window.location.href = 'index.html';
+      } else {
+        alert(data.error || 'Invalid email or password.');
+      }
+    } catch(err) {
+      alert('Login failed. Please try again.');
+    }
+  });
+})();
+</script>

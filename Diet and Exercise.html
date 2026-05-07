@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="Design.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet and Exercise</title>
+    <script>
+        // Login guard – runs before anything renders
+        (function() {
+            var loggedIn = sessionStorage.getItem('hs_logged_in') || localStorage.getItem('hs_logged_in');
+            if (!loggedIn) {
+                // Show overlay instead of redirecting so the URL stays friendly
+                document.addEventListener('DOMContentLoaded', function() {
+                    document.body.style.overflow = 'hidden';
+                    var overlay = document.createElement('div');
+                    overlay.id = 'login-gate';
+                    overlay.innerHTML = `
+                        <div style="position:fixed;inset:0;background:rgba(10,10,30,0.75);backdrop-filter:blur(6px);z-index:99999;display:flex;align-items:center;justify-content:center;">
+                            <div style="background:#fff;border-radius:18px;padding:40px 36px;max-width:380px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+                                <div style="width:64px;height:64px;background:linear-gradient(135deg,#4361ee,#7209b7);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">
+                                    <svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='white' viewBox='0 0 24 24'><path d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/></svg>
+                                </div>
+                                <h2 style="margin:0 0 8px;color:#1a1a2e;font-size:1.4rem;">Login Required</h2>
+                                <p style="color:#666;font-size:.92rem;margin-bottom:24px;">You need to be logged in to access the Diet &amp; Exercise plans.</p>
+                                <a href="login.html" style="display:block;background:linear-gradient(135deg,#4361ee,#7209b7);color:#fff;padding:13px;border-radius:10px;text-decoration:none;font-weight:600;font-size:1rem;margin-bottom:12px;transition:opacity .2s;" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">
+                                    <svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 24 24' style='vertical-align:middle;margin-right:6px'><path d='M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z'/></svg>
+                                    Go to Login
+                                </a>
+                                <a href="index.html" style="display:block;color:#4361ee;font-size:.88rem;text-decoration:none;">← Back to Home</a>
+                            </div>
+                        </div>`;
+                    document.body.appendChild(overlay);
+                });
+            }
+        })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Favicon.png">
+    <style>
+        .diet-form { max-width: 680px; margin: 0 auto; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+        @media(max-width:560px){ .form-row { grid-template-columns: 1fr; } }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: #333; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 10px 14px; border: 1.5px solid #dde3f0;
+            border-radius: 8px; font-size: .95rem; outline: none;
+            transition: border-color .2s;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: #4361ee; }
+        .result-card { border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
+        .tag { display: inline-block; padding: 5px 13px; border-radius: 20px; font-size: .85rem; margin: 3px; }
+        .tag-eat   { background: #d4edda; color: #155724; }
+        .tag-avoid { background: #f8d7da; color: #721c24; }
+        .macro-box { text-align: center; padding: 14px; background: #f8faff; border-radius: 10px; border: 1.5px solid #dde3f0; }
+        .macro-box .val { font-size: 1.4rem; font-weight: 700; color: #4361ee; }
+        .macro-box .lbl { font-size: .8rem; color: #666; margin-top: 4px; }
+        .macro-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 16px; }
+        .calorie-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 14px; }
+        .cal-box { text-align: center; padding: 12px; background: #f0f4ff; border-radius: 10px; }
+        .cal-box .val { font-size: 1.3rem; font-weight: 700; color: #3a0ca3; }
+        .cal-box .lbl { font-size: .78rem; color: #555; margin-top: 4px; }
+        .meal-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eee; font-size: .92rem; }
+        .meal-row:last-child { border: none; }
+        .meal-time { font-weight: 600; color: #4361ee; min-width: 110px; }
+        .ex-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee; }
+        .ex-item:last-child { border: none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand"><i class="fas fa-heartbeat"></i><span>Health Spectrum</span></div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="symptoms.html" class="nav-link">Disease Identifier</a></li>
+                <li class="nav-item"><a href="MH.html" class="nav-link">Mental Health</a></li>
+                <li class="nav-item"><a href="Diet and Exercise.html" class="nav-link active">Diet & Exercise</a></li>
+                <li class="nav-item"><a href="About.html" class="nav-link">About Us</a></li>
+                <li class="nav-item" id="auth-nav-item">
+                    <a href="login.html" class="nav-link" id="login-nav-link" style="display:inline-flex;align-items:center;gap:6px;">
+                        <i class="fas fa-sign-in-alt"></i> LOGIN
+                    </a>
+                    <div id="user-menu" style="display:none;position:relative;">
+                        <button id="user-btn" onclick="toggleUserDropdown()" style="background:linear-gradient(135deg,#4361ee,#7209b7);color:#fff;border:none;border-radius:22px;padding:7px 16px;cursor:pointer;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="user-name-display">Account</span>
+                            <i class="fas fa-chevron-down" style="font-size:.7rem;"></i>
+                        </button>
+                        <div id="user-dropdown" style="display:none;position:absolute;right:0;top:calc(100% + 10px);background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.15);min-width:180px;z-index:9999;overflow:hidden;">
+                            <div style="padding:14px 16px;border-bottom:1px solid #f0f0f0;background:#f8faff;">
+                                <div style="font-size:.78rem;color:#888;">Signed in as</div>
+                                <div id="dropdown-email" style="font-size:.85rem;font-weight:600;color:#333;margin-top:2px;word-break:break-all;"></div>
+                            </div>
+                            <a href="#" onclick="doLogout()" style="display:flex;align-items:center;gap:10px;padding:12px 16px;color:#e63946;text-decoration:none;font-size:.9rem;font-weight:500;transition:background .15s;" onmouseover="this.style.background='#fff5f5'" onmouseout="this.style.background='transparent'">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Diet & Exercise Planner</h1>
+                <p>Get a personalised nutrition and fitness plan based on your body profile</p>
+            </div>
+
+            <div class="diet-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age"><i class="fas fa-user"></i> Age</label>
+                        <input type="number" id="age" placeholder="e.g. 25" min="10" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
+                        <select id="gender">
+                            <option value="">Select gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="height"><i class="fas fa-ruler-vertical"></i> Height (cm)</label>
+                        <input type="number" id="height" placeholder="e.g. 175" min="100" max="250">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight"><i class="fas fa-weight"></i> Weight (kg)</label>
+                        <input type="number" id="weight" placeholder="e.g. 70" min="20" max="300">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="activity_level"><i class="fas fa-running"></i> Activity Level</label>
+                        <select id="activity_level">
+                            <option value="">Select activity level</option>
+                            <option value="Sedentary">Sedentary (desk job, no exercise)</option>
+                            <option value="Light">Light (1–2 days/week exercise)</option>
+                            <option value="Moderate">Moderate (3–4 days/week)</option>
+                            <option value="Active">Active (5–7 days/week)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal"><i class="fas fa-bullseye"></i> Goal</label>
+                        <select id="goal">
+                            <option value="">Select your goal</option>
+                            <option value="lose">Lose Weight</option>
+                            <option value="maintain">Maintain Weight</option>
+                            <option value="gain">Gain Weight / Muscle</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="planBtn" onclick="generatePlan()">
+                    <i class="fas fa-magic"></i> Generate My Plan
+                </button>
+
+                <div id="diet-results" style="display:none;margin-top:28px"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand"><i class="fas fa-heartbeat"></i><span>HealthSpectrum</span></div>
+                    <p>Your comprehensive health companion.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="symptoms.html">Disease Identifier</a></li>
+                        <li><a href="MH.html">Mental Health</a></li>
+                        <li><a href="Diet and Exercise.html">Diet & Exercise</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <p>For medical emergencies:</p>
+                    <p class="emergency-number">1122</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HealthSpectrum - University Final Year Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+const EXERCISE_PLANS = {
+    lose: [
+        { icon: 'fa-person-walking', ex: '30–45 min brisk walk daily', detail: 'Burns ~200–300 kcal, easy on joints' },
+        { icon: 'fa-bicycle',        ex: '3× /week cardio (cycling, swimming, jogging)', detail: '45 min sessions for fat burn' },
+        { icon: 'fa-dumbbell',       ex: '2–3× /week full-body strength training', detail: 'Builds muscle, boosts metabolism' },
+        { icon: 'fa-stairs',         ex: 'Take stairs instead of lift daily', detail: 'Easy NEAT (non-exercise activity)' },
+        { icon: 'fa-heart-pulse',    ex: 'HIIT 2× /week (20 min)', detail: 'High intensity = more fat burned in less time' },
+    ],
+    maintain: [
+        { icon: 'fa-person-walking', ex: '20–30 min walk or light jog daily', detail: 'Keeps metabolism active' },
+        { icon: 'fa-dumbbell',       ex: '2–3× /week strength training', detail: 'Maintains muscle mass' },
+        { icon: 'fa-person-praying', ex: '1× /week yoga or stretching', detail: 'Improves flexibility and recovery' },
+        { icon: 'fa-bicycle',        ex: 'Weekend cycling or swimming', detail: 'Fun cardio to stay active' },
+    ],
+    gain: [
+        { icon: 'fa-dumbbell',       ex: '4–5× /week weight training', detail: 'Focus: compound lifts — squat, bench, deadlift, rows' },
+        { icon: 'fa-arrow-trend-up', ex: 'Progressive overload every week', detail: 'Increase weight or reps each session' },
+        { icon: 'fa-bed',            ex: '8–9 hours of sleep', detail: 'Muscle grows during rest, not during gym' },
+        { icon: 'fa-ban',            ex: 'Limit excessive cardio', detail: 'Burns the calories you need for growth' },
+        { icon: 'fa-stopwatch',      ex: 'Rest 48–72h between same muscle groups', detail: 'Prevents overtraining' },
+    ],
+};
+
+async function generatePlan() {
+    const age      = document.getElementById('age').value;
+    const gender   = document.getElementById('gender').value;
+    const height   = document.getElementById('height').value;
+    const weight   = document.getElementById('weight').value;
+    const activity = document.getElementById('activity_level').value;
+    const goal     = document.getElementById('goal').value;
+
+    if (!age || !gender || !height || !weight || !activity || !goal) {
+        alert('Please fill in all fields before generating your plan.');
+        return;
+    }
+
+    const btn = document.getElementById('planBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+    const payload = {
+        age: parseInt(age), gender, height: parseFloat(height),
+        weight: parseFloat(weight), activity_level: activity, goal
+    };
+
+    try {
+        const res = await fetch('/predict_diet', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(payload)
+        });
+        const d = await res.json();
+        if (!d.success) throw new Error(d.error);
+
+        const bmiColors = { green: '#d4edda', orange: '#fff3cd', red: '#f8d7da', darkred: '#f5c6cb' };
+        const bmiTextC  = { green: '#155724', orange: '#856404', red: '#721c24', darkred: '#491217' };
+        const bmiCol    = bmiColors[d.bmi_color] || '#e8f4ff';
+        const bmiTxt    = bmiTextC[d.bmi_color]  || '#333';
+
+        const cals = d.calorie_targets || {};
+        const macros = d.macros || {};
+
+        const eatTags   = (d.foods_to_eat   || []).map(f => `<span class="tag tag-eat"><i class="fas fa-check"></i> ${f}</span>`).join('');
+        const avoidTags = (d.foods_to_avoid || []).map(f => `<span class="tag tag-avoid"><i class="fas fa-times"></i> ${f}</span>`).join('');
+
+        const sampleDay = d.sample_day || {};
+        const mealRows  = Object.entries(sampleDay).map(([meal, food]) =>
+            `<div class="meal-row"><span class="meal-time"><i class="fas fa-utensils"></i> ${meal.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}</span><span>${food}</span></div>`
+        ).join('');
+
+        const exercises = EXERCISE_PLANS[goal] || EXERCISE_PLANS.maintain;
+        const exHTML    = exercises.map(e =>
+            `<div class="ex-item">
+                <i class="fas ${e.icon}" style="color:#4361ee;min-width:20px;margin-top:3px"></i>
+                <div><strong>${e.ex}</strong><div style="font-size:.82rem;color:#666;margin-top:2px">${e.detail}</div></div>
+             </div>`).join('');
+
+        document.getElementById('diet-results').style.display = 'block';
+        document.getElementById('diet-results').innerHTML = `
+
+            <!-- Plan Header -->
+            <div class="result-card" style="background:linear-gradient(135deg,#4361ee,#3a0ca3);color:#fff">
+                <div style="font-size:.85rem;opacity:.8;margin-bottom:4px">YOUR PERSONALISED PLAN</div>
+                <div style="font-size:1.6rem;font-weight:700">${d.plan}</div>
+                <div style="font-size:.9rem;opacity:.85;margin-top:6px">${d.weight_message||''}</div>
+            </div>
+
+            <!-- BMI Card -->
+            <div class="result-card" style="background:${bmiCol};border:1px solid ${bmiTxt}22">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+                    <div>
+                        <div style="font-size:.85rem;color:${bmiTxt};font-weight:600">YOUR BMI</div>
+                        <div style="font-size:2.5rem;font-weight:700;color:${bmiTxt}">${d.bmi}</div>
+                        <div style="color:${bmiTxt};font-weight:600">${d.bmi_category}</div>
+                    </div>
+                    <div style="text-align:right;color:${bmiTxt}">
+                        <div style="font-size:.85rem;font-weight:600">HEALTHY WEIGHT RANGE</div>
+                        <div style="font-size:1.3rem;font-weight:700">${(d.ideal_weight_range_kg||{}).min||'—'} – ${(d.ideal_weight_range_kg||{}).max||'—'} kg</div>
+                        <div style="font-size:.82rem">for your height (${payload.height} cm)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calorie Targets -->
+            <div class="result-card" style="background:#f8faff;border:1px solid #dde3f0">
+                <h4 style="color:#4361ee;margin:0 0 14px"><i class="fas fa-fire"></i> Daily Calorie Targets</h4>
+                <div class="calorie-grid">
+                    <div class="cal-box"><div class="val">${cals.bmr||'—'}</div><div class="lbl">BMR (Base Calories)</div></div>
+                    <div class="cal-box"><div class="val">${cals.tdee||'—'}</div><div class="lbl">TDEE (Maintenance)</div></div>
+                    <div class="cal-box" style="background:#e8f4ff;border:1.5px solid #4361ee"><div class="val" style="color:#4361ee">${cals.target_calories||'—'}</div><div class="lbl" style="font-weight:700">Your Target</div></div>
+                </div>
+                <div style="font-size:.88rem;color:#666;text-align:center">${d.calories_range||''} &nbsp;|&nbsp; Meal frequency: ${d.meal_frequency||'3 meals + 2 snacks'}</div>
+            </div>
+
+            <!-- Macros -->
+            ${macros.protein_g ? `
+            <div class="result-card" style="background:#f8faff;border:1px solid #dde3f0">
+                <h4 style="color:#4361ee;margin:0 0 14px"><i class="fas fa-chart-pie"></i> Daily Macronutrient Targets</h4>
+                <div class="macro-grid">
+                    <div class="macro-box"><div class="val" style="color:#e63946">${macros.protein_g||'—'}</div><div class="lbl">Protein</div></div>
+                    <div class="macro-box"><div class="val" style="color:#f77f00">${macros.carbs_g||'—'}</div><div class="lbl">Carbohydrates</div></div>
+                    <div class="macro-box"><div class="val" style="color:#4cc9f0">${macros.fat_g||'—'}</div><div class="lbl">Healthy Fats</div></div>
+                </div>
+            </div>` : ''}
+
+            <!-- Foods -->
+            <div class="result-card" style="background:#f8faff;border:1px solid #dde3f0">
+                <h4 style="color:#155724;margin:0 0 10px"><i class="fas fa-leaf"></i> Foods to Eat</h4>
+                <div>${eatTags}</div>
+                ${avoidTags ? `<h4 style="color:#721c24;margin:14px 0 10px"><i class="fas fa-ban"></i> Foods to Avoid</h4><div>${avoidTags}</div>` : ''}
+            </div>
+
+            <!-- Sample Day -->
+            ${mealRows ? `
+            <div class="result-card" style="background:#f8faff;border:1px solid #dde3f0">
+                <h4 style="color:#4361ee;margin:0 0 10px"><i class="fas fa-calendar-day"></i> Sample Meal Day</h4>
+                ${mealRows}
+            </div>` : ''}
+
+            <!-- Exercise -->
+            <div class="result-card" style="background:#f8faff;border:1px solid #dde3f0">
+                <h4 style="color:#4361ee;margin:0 0 10px"><i class="fas fa-dumbbell"></i> Recommended Exercise Plan</h4>
+                ${exHTML}
+            </div>
+
+            <div style="padding:12px 16px;background:#f8faff;border-radius:10px;font-size:.82rem;color:#888;text-align:center">
+                <i class="fas fa-robot"></i> AI estimate only — consult a certified nutritionist or dietitian for a personalised clinical plan.
+            </div>`;
+
+    } catch (err) {
+        alert('Could not connect to backend. Make sure app.py is running.\n\nError: ' + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-magic"></i> Generate My Plan';
+    }
+}
+</script>
+
+<script>
+// ===== AUTH NAV =====
+(function() {
+    var loggedIn = localStorage.getItem('hs_logged_in') || sessionStorage.getItem('hs_logged_in');
+    var email = localStorage.getItem('hs_user_email') || sessionStorage.getItem('hs_user_email') || '';
+    function applyAuth() {
+        var loginLink = document.getElementById('login-nav-link');
+        var userMenu  = document.getElementById('user-menu');
+        if (!loginLink || !userMenu) return;
+        if (loggedIn) {
+            loginLink.style.display = 'none';
+            userMenu.style.display  = 'block';
+            var name = email ? email.split('@')[0] : 'Account';
+            name = name.charAt(0).toUpperCase() + name.slice(1);
+            var nameEl  = document.getElementById('user-name-display');
+            var emailEl = document.getElementById('dropdown-email');
+            if (nameEl)  nameEl.textContent  = name;
+            if (emailEl) emailEl.textContent = email;
+        } else {
+            loginLink.style.display = 'inline-flex';
+            userMenu.style.display  = 'none';
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyAuth);
+    } else {
+        applyAuth();
+    }
+})();
+function toggleUserDropdown() {
+    var dd = document.getElementById('user-dropdown');
+    if (dd) dd.style.display = (dd.style.display === 'none' || dd.style.display === '') ? 'block' : 'none';
+}
+document.addEventListener('click', function(e) {
+    var btn = document.getElementById('user-btn');
+    var dd  = document.getElementById('user-dropdown');
+    if (dd && btn && !btn.contains(e.target) && !dd.contains(e.target)) {
+        dd.style.display = 'none';
+    }
+});
+function doLogout() {
+    localStorage.removeItem('hs_logged_in');
+    localStorage.removeItem('hs_user_email');
+    sessionStorage.removeItem('hs_logged_in');
+    sessionStorage.removeItem('hs_user_email');
+    window.location.href = 'index.html';
+}
+// ===== END AUTH NAV =====
+</script>
+</body>
+</html>

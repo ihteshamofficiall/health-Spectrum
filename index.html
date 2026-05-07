@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Spectrum</title>
+    <link rel="stylesheet" href="mainstyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Favicon.png">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>Health Spectrum</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-page="home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="symptoms.html" target="_blank" class="nav-link" data-page="symptom-checker">Disease Identifier</a>
+                </li>
+                <li class="nav-item">
+                    <a href="MH.html" target="_blank" class="nav-link" data-page="mental-health">Mental Health</a>
+                </li>
+                <li class="nav-item">
+                    <a href="Diet and Exercise.html" target="_blank" class="nav-link" data-page="diet-exercise">Diet & Exercise</a>
+                </li>
+                <li class="nav-item">
+                    <a href="About.html" target="_blank" class="nav-link" data-page="about">About Us</a>
+                </li>
+                <li class="nav-item" id="auth-nav-item">
+                    <a href="login.html" class="nav-link" id="login-nav-link" style="display:inline-flex;align-items:center;gap:6px;">
+                        <i class="fas fa-sign-in-alt"></i> LOGIN
+                    </a>
+                    <div id="user-menu" style="display:none;position:relative;">
+                        <button id="user-btn" onclick="toggleUserDropdown()" style="background:linear-gradient(135deg,#4361ee,#7209b7);color:#fff;border:none;border-radius:22px;padding:7px 16px;cursor:pointer;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="user-name-display">Account</span>
+                            <i class="fas fa-chevron-down" style="font-size:.7rem;"></i>
+                        </button>
+                        <div id="user-dropdown" style="display:none;position:absolute;right:0;top:calc(100% + 10px);background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.15);min-width:180px;z-index:9999;overflow:hidden;">
+                            <div style="padding:14px 16px;border-bottom:1px solid #f0f0f0;background:#f8faff;">
+                                <div style="font-size:.78rem;color:#888;">Signed in as</div>
+                                <div id="dropdown-email" style="font-size:.85rem;font-weight:600;color:#333;margin-top:2px;word-break:break-all;"></div>
+                            </div>
+                            <a href="#" onclick="doLogout()" style="display:flex;align-items:center;gap:10px;padding:12px 16px;color:#e63946;text-decoration:none;font-size:.9rem;font-weight:500;transition:background .15s;" onmouseover="this.style.background='#fff5f5'" onmouseout="this.style.background='transparent'">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Your Complete Health Companion</h1>
+                    <p class="hero-subtitle">Comprehensive health monitoring, symptom analysis, and diet plans all in one place</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                            <a href="symptoms.html" style="text-decoration: none; color:white;">Check Disease</a>
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-brain"></i>
+                            <a href="symptoms.html" style="text-decoration: none; color:white;">Mental Health</a>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="5.jpg" alt="Healthcare professional">
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Our Health Services</h2>
+                    <div class="features-grid">
+                        <div class="feature-card" onclick="navigateToPage('symptom-checker')">
+                            <div class="feature-icon">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                            <h3>Disease Identifier</h3>
+                            <p>Advanced AI-powered symptom analysis to help identify potential health concerns</p>
+                            <div class="feature-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-card" onclick="navigateToPage('mental-health')">
+                            <div class="feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3>Mental Health Check</h3>
+                            <p>Comprehensive mental wellness assessment and personalized support resources</p>
+                            <div class="feature-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-card" onclick="navigateToPage('diet-exercise')">
+                            <div class="feature-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <h3>Diet & Exercise Plan</h3>
+                            <p>Personalized nutrition and fitness plans tailored to your health goals</p>
+                            <div class="feature-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="10000">0</div>
+                            <div class="stat-label">Users Helped</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="500">0</div>
+                            <div class="stat-label">Health Assessments</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="95">0</div>
+                            <div class="stat-label">Accuracy Rate</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="24">0</div>
+                            <div class="stat-label">24/7 Support</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>HealthSpectrum</span>
+                    </div>
+                    <p>Your comprehensive health companion for better wellness.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateToPage('home')">Home</a></li>
+                        <li><a href="#" onclick="navigateToPage('symptom-checker')">Disease Identifier</a></li>
+                        <li><a href="#" onclick="navigateToPage('mental-health')">Mental Health</a></li>
+                        <li><a href="#" onclick="navigateToPage('diet-exercise')">Diet & Exercise</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <p>For medical emergencies, call:</p>
+                    <p class="emergency-number">1122 or local emergency services</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 HealthSpectrum - University Final Year Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+<!-- ===== SPLASH SCREEN ===== -->
+<div id="hs-splash">
+    <div class="splash-inner">
+        <div class="splash-logo">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring delay1"></div>
+            <i class="fas fa-heartbeat"></i>
+        </div>
+        <div class="splash-title">Health<span>Spectrum</span></div>
+        <div class="splash-tagline">Your AI-Powered Health Companion</div>
+        <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+    </div>
+</div>
+
+<style>
+#hs-splash {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #0d0d2b 0%, #1a1a4e 50%, #0d0d2b 100%);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+#hs-splash.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.splash-inner {
+    text-align: center;
+    animation: splashFadeIn 0.8s ease forwards;
+}
+@keyframes splashFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.splash-logo {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.splash-logo i {
+    font-size: 2.4rem;
+    color: #fff;
+    position: relative;
+    z-index: 2;
+    animation: heartPulse 1s ease-in-out infinite;
+}
+@keyframes heartPulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+}
+.pulse-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2.5px solid rgba(99,102,241,0.6);
+    animation: ringExpand 1.6s ease-out infinite;
+}
+.pulse-ring.delay1 { animation-delay: 0.8s; }
+@keyframes ringExpand {
+    0%   { transform: scale(0.6); opacity: 1; }
+    100% { transform: scale(1.8); opacity: 0; }
+}
+.splash-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+.splash-title span { color: #818cf8; }
+.splash-tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+}
+.splash-bar {
+    width: 180px;
+    height: 3px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+.splash-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4361ee, #818cf8);
+    border-radius: 10px;
+    animation: barLoad 2.4s ease forwards;
+}
+@keyframes barLoad {
+    0%   { width: 0%; }
+    100% { width: 100%; }
+}
+</style>
+
+<script>
+(function() {
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            var splash = document.getElementById('hs-splash');
+            if (splash) {
+                splash.classList.add('hide');
+                setTimeout(function() { splash.remove(); }, 750);
+            }
+        }, 2600);
+    });
+})();
+</script>
+
+<script>
+// ===== AUTH NAV =====
+(function() {
+    var loggedIn = localStorage.getItem('hs_logged_in') || sessionStorage.getItem('hs_logged_in');
+    var email = localStorage.getItem('hs_user_email') || sessionStorage.getItem('hs_user_email') || '';
+    function applyAuth() {
+        var loginLink = document.getElementById('login-nav-link');
+        var userMenu  = document.getElementById('user-menu');
+        if (!loginLink || !userMenu) return;
+        if (loggedIn) {
+            loginLink.style.display = 'none';
+            userMenu.style.display  = 'block';
+            var name = email ? email.split('@')[0] : 'Account';
+            name = name.charAt(0).toUpperCase() + name.slice(1);
+            var nameEl  = document.getElementById('user-name-display');
+            var emailEl = document.getElementById('dropdown-email');
+            if (nameEl)  nameEl.textContent  = name;
+            if (emailEl) emailEl.textContent = email;
+        } else {
+            loginLink.style.display = 'inline-flex';
+            userMenu.style.display  = 'none';
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyAuth);
+    } else {
+        applyAuth();
+    }
+})();
+function toggleUserDropdown() {
+    var dd = document.getElementById('user-dropdown');
+    if (dd) dd.style.display = (dd.style.display === 'none' || dd.style.display === '') ? 'block' : 'none';
+}
+document.addEventListener('click', function(e) {
+    var btn = document.getElementById('user-btn');
+    var dd  = document.getElementById('user-dropdown');
+    if (dd && btn && !btn.contains(e.target) && !dd.contains(e.target)) {
+        dd.style.display = 'none';
+    }
+});
+function doLogout() {
+    localStorage.removeItem('hs_logged_in');
+    localStorage.removeItem('hs_user_email');
+    sessionStorage.removeItem('hs_logged_in');
+    sessionStorage.removeItem('hs_user_email');
+    window.location.href = 'index.html';
+}
+// ===== END AUTH NAV =====
+</script>
+</body>
+<script src="script.js"></script>
+</html>

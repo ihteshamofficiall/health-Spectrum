@@ -1,0 +1,259 @@
+  <DOCTYPE html>
+     <html lang="en">
+    <head>
+        <link rel="stylesheet" href="Design.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Favicon.png">
+    </head>
+    <body>
+        <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>Health Spectrum</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active" data-page="home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="symptoms.html" class="nav-link" data-page="symptom-checker">Disease Identifier</a>
+                </li>
+                <li class="nav-item">
+                    <a href="MH.html" class="nav-link" data-page="mental-health">Mental Health</a>
+                </li>
+                <li class="nav-item">
+                    <a href="Diet and Exercise.html" class="nav-link" data-page="diet-exercise">Diet & Exercise</a>
+                </li>
+                <li class="nav-item">
+                    <a href="About.html" class="nav-link" data-page="about">About Us</a>
+                </li>
+                <li class="nav-item" id="auth-nav-item">
+                    <a href="login.html" class="nav-link" id="login-nav-link" style="display:inline-flex;align-items:center;gap:6px;">
+                        <i class="fas fa-sign-in-alt"></i> LOGIN
+                    </a>
+                    <div id="user-menu" style="display:none;position:relative;">
+                        <button id="user-btn" onclick="toggleUserDropdown()" style="background:linear-gradient(135deg,#4361ee,#7209b7);color:#fff;border:none;border-radius:22px;padding:7px 16px;cursor:pointer;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="user-name-display">Account</span>
+                            <i class="fas fa-chevron-down" style="font-size:.7rem;"></i>
+                        </button>
+                        <div id="user-dropdown" style="display:none;position:absolute;right:0;top:calc(100% + 10px);background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.15);min-width:180px;z-index:9999;overflow:hidden;">
+                            <div style="padding:14px 16px;border-bottom:1px solid #f0f0f0;background:#f8faff;">
+                                <div style="font-size:.78rem;color:#888;">Signed in as</div>
+                                <div id="dropdown-email" style="font-size:.85rem;font-weight:600;color:#333;margin-top:2px;word-break:break-all;"></div>
+                            </div>
+                            <a href="#" onclick="doLogout()" style="display:flex;align-items:center;gap:10px;padding:12px 16px;color:#e63946;text-decoration:none;font-size:.9rem;font-weight:500;transition:background .15s;" onmouseover="this.style.background='#fff5f5'" onmouseout="this.style.background='transparent'">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </li>
+
+            </ul>
+        </div>
+    </nav>
+    <main class="main-content">
+     
+<!-- About Page -->
+        <div id="about" class="page">
+            <div class="container">
+                <div class="about-hero">
+                    <h1>Health Spectrum</h1>
+                    <p>Revolutionizing personal healthcare through technology and innovation</p>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-section">
+                        <div class="about-text">
+                            <h2>Our Mission</h2>
+                            <p>Health Spectrum is a comprehensive health management platform designed to empower individuals in taking control of their wellness journey. Our mission is to make healthcare more accessible, personalized, and proactive through cutting-edge technology.</p>
+                            
+                            <h3>Key Features</h3>
+                            <ul>
+                                <li><strong>AI-Powered Symptom Analysis:</strong> Advanced algorithms help identify potential health concerns based on reported symptoms</li>
+                                <li><strong>Mental Health Support:</strong> Comprehensive assessment tools and resources for mental wellness</li>
+                                <li><strong>Personalized Plans:</strong> Tailored diet and exercise recommendations based on individual goals and health status</li>
+                                <li><strong>24/7 Accessibility:</strong> Round-the-clock access to health information and resources</li>
+                            </ul>
+                        </div>
+                        <div class="about-image">
+                            <img src="https://images.pexels.com/photos/4386464/pexels-photo-4386464.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Healthcare team">
+                        </div>
+                    </div>
+                    
+                    <div class="team-section">
+                        <h2>Project Team</h2>
+                        <div class="team-grid">
+                            <div class="team-member">
+                                <div class="member-avatar">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <h4>Final Year Student</h4>
+                                <p>Computer Science Engineering</p>
+                                <p>Project Lead & Developer</p>
+                            </div>
+                            
+                            <div class="team-member">
+                                <div class="member-avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <h4>Project Supervisor</h4>
+                                <p>Faculty Advisor</p>
+                                <p>Technical Guidance & Mentorship</p>
+                            </div>
+                            
+                            <div class="team-member">
+                                <div class="member-avatar">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h4>Beta Testers</h4>
+                                <p>Student Community</p>
+                                <p>User Testing & Feedback</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="disclaimer-section">
+                        <div class="disclaimer-box">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Medical Disclaimer</h3>
+                            <p>This application is designed for educational and informational purposes only. It is not intended to be a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </main>
+ <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>HealthSpectrum</span>
+                    </div>
+                    <p>Your comprehensive health companion for better wellness.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" onclick="navigateToPage('home')">Home</a></li>
+                        <li><a href="symptoms.html" onclick="navigateToPage('symptom-checker')">Disease Identifier</a></li>
+                        <li><a href="MH.html" onclick="navigateToPage('mental-health')">Mental Health</a></li>
+                        <li><a href="Diet and Exercise.html" onclick="navigateToPage('diet-exercise')">Diet & Exercise</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <p>For medical emergencies, call:</p>
+                    <p class="emergency-number">1122 or local emergency services</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 HealthSpectrum - University Final Year Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+<script>
+// ===== AUTH NAV LOGIC =====
+(function() {
+    var email = localStorage.getItem('hs_user_email') || sessionStorage.getItem('hs_user_email');
+    var loggedIn = localStorage.getItem('hs_logged_in') || sessionStorage.getItem('hs_logged_in');
+    if (loggedIn) {
+        var loginLink = document.getElementById('login-nav-link');
+        var userMenu  = document.getElementById('user-menu');
+        if (loginLink) loginLink.style.display = 'none';
+        if (userMenu)  userMenu.style.display  = 'block';
+        if (email) {
+            var nameEl  = document.getElementById('user-name-display');
+            var emailEl = document.getElementById('dropdown-email');
+            var name = email.split('@')[0];
+            name = name.charAt(0).toUpperCase() + name.slice(1);
+            if (nameEl)  nameEl.textContent  = name;
+            if (emailEl) emailEl.textContent = email;
+        }
+    }
+})();
+
+function toggleUserDropdown() {
+    var dd = document.getElementById('user-dropdown');
+    if (dd) dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+}
+
+document.addEventListener('click', function(e) {
+    var btn = document.getElementById('user-btn');
+    var dd  = document.getElementById('user-dropdown');
+    if (dd && btn && !btn.contains(e.target) && !dd.contains(e.target)) {
+        dd.style.display = 'none';
+    }
+});
+
+function doLogout() {
+    localStorage.removeItem('hs_logged_in');
+    localStorage.removeItem('hs_user_email');
+    sessionStorage.removeItem('hs_logged_in');
+    sessionStorage.removeItem('hs_user_email');
+    window.location.href = 'index.html';
+}
+// ===== END AUTH NAV =====
+</script>
+
+<script>
+// ===== AUTH NAV =====
+(function() {
+    var loggedIn = localStorage.getItem('hs_logged_in') || sessionStorage.getItem('hs_logged_in');
+    var email = localStorage.getItem('hs_user_email') || sessionStorage.getItem('hs_user_email') || '';
+    function applyAuth() {
+        var loginLink = document.getElementById('login-nav-link');
+        var userMenu  = document.getElementById('user-menu');
+        if (!loginLink || !userMenu) return;
+        if (loggedIn) {
+            loginLink.style.display = 'none';
+            userMenu.style.display  = 'block';
+            var name = email ? email.split('@')[0] : 'Account';
+            name = name.charAt(0).toUpperCase() + name.slice(1);
+            var nameEl  = document.getElementById('user-name-display');
+            var emailEl = document.getElementById('dropdown-email');
+            if (nameEl)  nameEl.textContent  = name;
+            if (emailEl) emailEl.textContent = email;
+        } else {
+            loginLink.style.display = 'inline-flex';
+            userMenu.style.display  = 'none';
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyAuth);
+    } else {
+        applyAuth();
+    }
+})();
+function toggleUserDropdown() {
+    var dd = document.getElementById('user-dropdown');
+    if (dd) dd.style.display = (dd.style.display === 'none' || dd.style.display === '') ? 'block' : 'none';
+}
+document.addEventListener('click', function(e) {
+    var btn = document.getElementById('user-btn');
+    var dd  = document.getElementById('user-dropdown');
+    if (dd && btn && !btn.contains(e.target) && !dd.contains(e.target)) {
+        dd.style.display = 'none';
+    }
+});
+function doLogout() {
+    localStorage.removeItem('hs_logged_in');
+    localStorage.removeItem('hs_user_email');
+    sessionStorage.removeItem('hs_logged_in');
+    sessionStorage.removeItem('hs_user_email');
+    window.location.href = 'index.html';
+}
+// ===== END AUTH NAV =====
+</script>
+</body>
+</html>

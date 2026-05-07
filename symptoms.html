@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="Design.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Identifier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Favicon.png">
+    <style>
+        .symptom-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 8px; }
+        .symptom-item { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1.5px solid #dde3f0; border-radius: 8px; cursor: pointer; transition: all .2s; background: #fff; }
+        .symptom-item:hover { border-color: #4361ee; background: #f0f4ff; }
+        .symptom-item input[type=checkbox] { width: 17px; height: 17px; accent-color: #4361ee; cursor: pointer; }
+        .symptom-item input:checked + label { color: #4361ee; font-weight: 600; }
+        .symptom-item label { cursor: pointer; margin: 0; font-size: .92rem; }
+        .result-card { border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
+        .result-main { background: linear-gradient(135deg,#4361ee,#3a0ca3); color: #fff; }
+        .result-section { background: #f8faff; border: 1px solid #dde3f0; }
+        .result-section h4 { color: #4361ee; margin: 0 0 10px; font-size: 1rem; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 7px; }
+        .tag { padding: 4px 12px; border-radius: 20px; font-size: .82rem; font-weight: 500; }
+        .tag-do { background: #d4edda; color: #155724; }
+        .tag-dont { background: #f8d7da; color: #721c24; }
+        .top-pred-bar { margin: 6px 0; }
+        .top-pred-bar .label { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: 3px; }
+        .bar-bg { background: #dde3f0; border-radius: 4px; height: 8px; }
+        .bar-fill { height: 8px; border-radius: 4px; background: linear-gradient(90deg,#4361ee,#7209b7); transition: width .6s; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: .8rem; font-weight: 600; }
+        .badge-high { background: #f8d7da; color: #721c24; }
+        .badge-medium { background: #fff3cd; color: #856404; }
+        .badge-low { background: #d4edda; color: #155724; }
+        .urgent-box { background: #fff3cd; border: 1.5px solid #ffc107; border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand"><i class="fas fa-heartbeat"></i><span>Health Spectrum</span></div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="symptoms.html" class="nav-link active">Disease Identifier</a></li>
+                <li class="nav-item"><a href="MH.html" class="nav-link">Mental Health</a></li>
+                <li class="nav-item"><a href="Diet and Exercise.html" class="nav-link">Diet & Exercise</a></li>
+                <li class="nav-item"><a href="About.html" class="nav-link">About Us</a></li>
+                <li class="nav-item" id="auth-nav-item">
+                    <a href="login.html" class="nav-link" id="login-nav-link" style="display:inline-flex;align-items:center;gap:6px;">
+                        <i class="fas fa-sign-in-alt"></i> LOGIN
+                    </a>
+                    <div id="user-menu" style="display:none;position:relative;">
+                        <button id="user-btn" onclick="toggleUserDropdown()" style="background:linear-gradient(135deg,#4361ee,#7209b7);color:#fff;border:none;border-radius:22px;padding:7px 16px;cursor:pointer;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="user-name-display">Account</span>
+                            <i class="fas fa-chevron-down" style="font-size:.7rem;"></i>
+                        </button>
+                        <div id="user-dropdown" style="display:none;position:absolute;right:0;top:calc(100% + 10px);background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.15);min-width:180px;z-index:9999;overflow:hidden;">
+                            <div style="padding:14px 16px;border-bottom:1px solid #f0f0f0;background:#f8faff;">
+                                <div style="font-size:.78rem;color:#888;">Signed in as</div>
+                                <div id="dropdown-email" style="font-size:.85rem;font-weight:600;color:#333;margin-top:2px;word-break:break-all;"></div>
+                            </div>
+                            <a href="#" onclick="doLogout()" style="display:flex;align-items:center;gap:10px;padding:12px 16px;color:#e63946;text-decoration:none;font-size:.9rem;font-weight:500;transition:background .15s;" onmouseover="this.style.background='#fff5f5'" onmouseout="this.style.background='transparent'">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Disease Identifier</h1>
+                <p>Select all symptoms you are currently experiencing for an AI-powered health assessment</p>
+            </div>
+
+            <div class="symptom-checker-container">
+                <div class="symptom-form">
+
+                    <!-- Symptoms Grid - ALL 15 -->
+                    <div class="form-group">
+                        <label><strong>Select Your Symptoms</strong> <small style="color:#888">(check all that apply)</small></label>
+                        <div class="symptom-grid">
+                            <div class="symptom-item"><input type="checkbox" id="fever" value="1"><label for="fever"><i class="fas fa-thermometer-half" style="color:#e63946;margin-right:5px"></i>Fever</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="cough" value="1"><label for="cough"><i class="fas fa-lungs" style="color:#4361ee;margin-right:5px"></i>Cough</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="headache" value="1"><label for="headache"><i class="fas fa-head-side-virus" style="color:#7209b7;margin-right:5px"></i>Headache</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="fatigue" value="1"><label for="fatigue"><i class="fas fa-battery-quarter" style="color:#f77f00;margin-right:5px"></i>Fatigue</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="body_pain" value="1"><label for="body_pain"><i class="fas fa-person-dots-from-line" style="color:#e63946;margin-right:5px"></i>Body Pain</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="sore_throat" value="1"><label for="sore_throat"><i class="fas fa-mouth" style="color:#f77f00;margin-right:5px"></i>Sore Throat</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="runny_nose" value="1"><label for="runny_nose"><i class="fas fa-wind" style="color:#4cc9f0;margin-right:5px"></i>Runny Nose</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="chills" value="1"><label for="chills"><i class="fas fa-snowflake" style="color:#4cc9f0;margin-right:5px"></i>Chills</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="vomiting" value="1"><label for="vomiting"><i class="fas fa-face-nauseated" style="color:#6a994e;margin-right:5px"></i>Vomiting</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="diarrhea" value="1"><label for="diarrhea"><i class="fas fa-toilet" style="color:#a7c957;margin-right:5px"></i>Diarrhea</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="shortness_of_breath" value="1"><label for="shortness_of_breath"><i class="fas fa-lungs-virus" style="color:#e63946;margin-right:5px"></i>Shortness of Breath</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="chest_pain" value="1"><label for="chest_pain"><i class="fas fa-heart-crack" style="color:#e63946;margin-right:5px"></i>Chest Pain</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="rash" value="1"><label for="rash"><i class="fas fa-circle-dot" style="color:#f77f00;margin-right:5px"></i>Skin Rash</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="nausea" value="1"><label for="nausea"><i class="fas fa-face-dizzy" style="color:#7209b7;margin-right:5px"></i>Nausea</label></div>
+                            <div class="symptom-item"><input type="checkbox" id="dizziness" value="1"><label for="dizziness"><i class="fas fa-spinner" style="color:#4361ee;margin-right:5px"></i>Dizziness</label></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:8px;padding:10px 14px;background:#fff3cd;border-radius:8px;font-size:.88rem;color:#856404;">
+                        <i class="fas fa-info-circle"></i> Select more symptoms for a more accurate result. At least 2–3 symptoms recommended.
+                    </div>
+
+                    <div style="margin-top:18px">
+                        <button class="btn btn-primary" onclick="analyzeSymptoms()" id="analyzeBtn">
+                            <i class="fas fa-search"></i> Analyze Symptoms
+                        </button>
+                        <button class="btn" onclick="clearAll()" style="margin-left:10px;background:#f0f4ff;color:#4361ee;border:1.5px solid #4361ee;">
+                            <i class="fas fa-times"></i> Clear All
+                        </button>
+                    </div>
+
+                    <div id="results-container" style="display:none;margin-top:28px"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand"><i class="fas fa-heartbeat"></i><span>HealthSpectrum</span></div>
+                    <p>Your comprehensive health companion for better wellness.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="symptoms.html">Disease Identifier</a></li>
+                        <li><a href="MH.html">Mental Health</a></li>
+                        <li><a href="Diet and Exercise.html">Diet & Exercise</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <p>For medical emergencies, call:</p>
+                    <p class="emergency-number">1122 or local emergency services</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HealthSpectrum - University Final Year Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+function clearAll() {
+    document.querySelectorAll('.symptom-item input[type=checkbox]').forEach(c => c.checked = false);
+    document.getElementById('results-container').style.display = 'none';
+}
+
+async function analyzeSymptoms() {
+    const SYMPTOMS = ['fever','cough','headache','fatigue','body_pain','sore_throat',
+                      'runny_nose','chills','vomiting','diarrhea','shortness_of_breath',
+                      'chest_pain','rash','nausea','dizziness'];
+
+    const checked = SYMPTOMS.filter(s => document.getElementById(s)?.checked);
+    if (checked.length === 0) {
+        alert('Please select at least one symptom.');
+        return;
+    }
+
+    const btn = document.getElementById('analyzeBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+
+    const payload = {};
+    SYMPTOMS.forEach(s => payload[s] = document.getElementById(s)?.checked ? 1 : 0);
+
+    try {
+        const res  = await fetch('/predict_disease', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(payload)
+        });
+        const d = await res.json();
+        if (!d.success) throw new Error(d.error);
+
+        const riskColor = { High: '#f8d7da', Medium: '#fff3cd', Low: '#d4edda' };
+        const riskText  = { High: 'badge-high', Medium: 'badge-medium', Low: 'badge-low' };
+
+        const topBars = (d.top_predictions || []).slice(0,5).map(p => `
+            <div class="top-pred-bar">
+                <div class="label"><span>${p.disease}</span><span><strong>${p.confidence}%</strong></span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${p.confidence}%"></div></div>
+            </div>`).join('');
+
+        const doItems  = (d.do_list   || []).map(x => `<span class="tag tag-do"><i class="fas fa-check"></i> ${x}</span>`).join('');
+        const dontItems= (d.dont_list || []).map(x => `<span class="tag tag-dont"><i class="fas fa-times"></i> ${x}</span>`).join('');
+        const symptoms = (d.active_symptoms || []).map(s => `<span class="tag" style="background:#e8f4ff;color:#4361ee">${s}</span>`).join('');
+
+        const urgentBox = (d.severity === 'High' || d.severity === 'High') ? `
+            <div class="urgent-box">
+                <i class="fas fa-exclamation-triangle" style="color:#ffc107"></i>
+                <strong> When to see a doctor:</strong> ${d.when_to_see_doctor || ''}
+                &nbsp;|&nbsp; <strong>Specialist:</strong> ${d.specialist || ''}
+            </div>` : `
+            <div style="background:#e8f4ff;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:.9rem">
+                <i class="fas fa-user-md" style="color:#4361ee"></i>
+                <strong> When to see a doctor:</strong> ${d.when_to_see_doctor || ''}
+                &nbsp;|&nbsp; <strong>Specialist:</strong> ${d.specialist || ''}
+            </div>`;
+
+        document.getElementById('results-container').style.display = 'block';
+        document.getElementById('results-container').innerHTML = `
+
+            <div class="result-card result-main">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+                    <div>
+                        <div style="font-size:.85rem;opacity:.85;margin-bottom:4px">PRIMARY PREDICTION</div>
+                        <div style="font-size:1.7rem;font-weight:700">${d.prediction}</div>
+                        <div style="font-size:.9rem;opacity:.85;margin-top:4px">${d.description || ''}</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div style="font-size:.8rem;opacity:.75">Confidence</div>
+                        <div style="font-size:2rem;font-weight:700">${d.confidence}%</div>
+                        <span class="badge ${riskText[d.risk_level] || 'badge-low'}">Risk: ${d.risk_level}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card result-section">
+                <h4><i class="fas fa-clipboard-list"></i> Active Symptoms (${d.symptom_count})</h4>
+                <div class="tag-list">${symptoms || '<span style="color:#888">None selected</span>'}</div>
+            </div>
+
+            <div class="result-card result-section">
+                <h4><i class="fas fa-chart-bar"></i> Top Possible Conditions</h4>
+                ${topBars}
+            </div>
+
+            <div class="result-card result-section">
+                <h4><i class="fas fa-lightbulb"></i> What To Do</h4>
+                <p style="margin-bottom:12px;color:#444">${d.advice || ''}</p>
+                <div class="tag-list" style="margin-bottom:12px">${doItems}</div>
+                ${dontItems ? `<h4 style="margin-top:14px;color:#c0392b"><i class="fas fa-ban"></i> What To Avoid</h4><div class="tag-list">${dontItems}</div>` : ''}
+            </div>
+
+            ${urgentBox}
+
+            <div style="padding:12px 16px;background:#f8faff;border-radius:10px;font-size:.82rem;color:#888;text-align:center">
+                <i class="fas fa-robot"></i> This is an AI estimate only — not a medical diagnosis. Always consult a qualified healthcare professional.
+            </div>`;
+
+    } catch (err) {
+        alert('Could not connect to backend. Make sure app.py is running.\n\nError: ' + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-search"></i> Analyze Symptoms';
+    }
+}
+</script>
+
+<script>
+// ===== AUTH NAV =====
+(function() {
+    var loggedIn = localStorage.getItem('hs_logged_in') || sessionStorage.getItem('hs_logged_in');
+    var email = localStorage.getItem('hs_user_email') || sessionStorage.getItem('hs_user_email') || '';
+    function applyAuth() {
+        var loginLink = document.getElementById('login-nav-link');
+        var userMenu  = document.getElementById('user-menu');
+        if (!loginLink || !userMenu) return;
+        if (loggedIn) {
+            loginLink.style.display = 'none';
+            userMenu.style.display  = 'block';
+            var name = email ? email.split('@')[0] : 'Account';
+            name = name.charAt(0).toUpperCase() + name.slice(1);
+            var nameEl  = document.getElementById('user-name-display');
+            var emailEl = document.getElementById('dropdown-email');
+            if (nameEl)  nameEl.textContent  = name;
+            if (emailEl) emailEl.textContent = email;
+        } else {
+            loginLink.style.display = 'inline-flex';
+            userMenu.style.display  = 'none';
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyAuth);
+    } else {
+        applyAuth();
+    }
+})();
+function toggleUserDropdown() {
+    var dd = document.getElementById('user-dropdown');
+    if (dd) dd.style.display = (dd.style.display === 'none' || dd.style.display === '') ? 'block' : 'none';
+}
+document.addEventListener('click', function(e) {
+    var btn = document.getElementById('user-btn');
+    var dd  = document.getElementById('user-dropdown');
+    if (dd && btn && !btn.contains(e.target) && !dd.contains(e.target)) {
+        dd.style.display = 'none';
+    }
+});
+function doLogout() {
+    localStorage.removeItem('hs_logged_in');
+    localStorage.removeItem('hs_user_email');
+    sessionStorage.removeItem('hs_logged_in');
+    sessionStorage.removeItem('hs_user_email');
+    window.location.href = 'index.html';
+}
+// ===== END AUTH NAV =====
+</script>
+</body>
+</html>

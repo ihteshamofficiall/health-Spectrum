@@ -1,0 +1,83 @@
+   
+   <DOCTYPE html>
+     <html lang="en">
+    <head>
+        <link rel="stylesheet" href="Design.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    </head>
+    <body>
+      <!-- Signup Section -->
+    <section class="signup-section">
+        <div class="signup-card">
+            <h2>Create Account</h2>
+            <p>Join Health Spectrum for better care</p>
+
+            <form id="registerForm" method="POST">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required name="Fullname">
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required name="email">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Create a password" required name="password">
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" placeholder="Confirm your password" required name="C_password">
+                </div>
+
+                <button type="submit" class="signup-btn">Create Account</button>
+
+                <div class="extra-links">
+                    Already have an account?
+                    <a href="login.html">Login</a>
+                </div>
+            </form>
+        </div>
+        
+    </section>
+</body>
+</html>
+
+
+<script>
+(function() {
+  var form = document.getElementById('registerForm') || document.querySelector('form');
+  if (!form) return;
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    var fullname  = form.querySelector('[name="Fullname"]').value;
+    var email     = form.querySelector('[name="email"]').value;
+    var password  = form.querySelector('[name="password"]').value;
+    var confirm   = form.querySelector('[name="C_password"]').value;
+    if (password !== confirm) { alert('Passwords do not match!'); return; }
+    try {
+      var res  = await fetch('/auth/register', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({fullname, email, password})
+      });
+      var data = await res.json();
+      if (data.success) {
+        alert('Registration Successful!');
+        window.location.href = 'login.html';
+      } else {
+        alert(data.error || 'Registration failed.');
+      }
+    } catch(err) {
+      alert('Registration failed. Please try again.');
+    }
+  });
+})();
+</script>

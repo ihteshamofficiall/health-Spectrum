@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="Design.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Favicon.png">
+    <style>
+        .mh-form { max-width: 700px; margin: 0 auto; }
+        .slider-group { margin-bottom: 22px; }
+        .slider-group label { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 6px; }
+        .slider-group label span { color: #4361ee; font-weight: 700; font-size: 1.1rem; }
+        input[type=range] { width: 100%; accent-color: #4361ee; height: 6px; cursor: pointer; }
+        .slider-hints { display: flex; justify-content: space-between; font-size: .75rem; color: #888; margin-top: 3px; }
+        .result-card { border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
+        .tag { display: inline-block; padding: 5px 13px; border-radius: 20px; font-size: .85rem; margin: 3px; }
+        .prob-bar { margin: 7px 0; }
+        .prob-bar .lbl { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: 3px; }
+        .bar-bg { background: #dde3f0; border-radius: 4px; height: 10px; }
+        .bar-fill { height: 10px; border-radius: 4px; transition: width .6s; }
+        .urgent-alert { background: #f8d7da; border: 1.5px solid #f5c6cb; border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; color: #721c24; }
+        .rec-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee; font-size: .92rem; }
+        .rec-item:last-child { border: none; }
+        .rec-icon { color: #4361ee; min-width: 20px; margin-top: 2px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand"><i class="fas fa-heartbeat"></i><span>Health Spectrum</span></div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="symptoms.html" class="nav-link">Disease Identifier</a></li>
+                <li class="nav-item"><a href="MH.html" class="nav-link active">Mental Health</a></li>
+                <li class="nav-item"><a href="Diet and Exercise.html" class="nav-link">Diet & Exercise</a></li>
+                <li class="nav-item"><a href="About.html" class="nav-link">About Us</a></li>
+                <li class="nav-item" id="auth-nav-item">
+                    <a href="login.html" class="nav-link" id="login-nav-link" style="display:inline-flex;align-items:center;gap:6px;">
+                        <i class="fas fa-sign-in-alt"></i> LOGIN
+                    </a>
+                    <div id="user-menu" style="display:none;position:relative;">
+                        <button id="user-btn" onclick="toggleUserDropdown()" style="background:linear-gradient(135deg,#4361ee,#7209b7);color:#fff;border:none;border-radius:22px;padding:7px 16px;cursor:pointer;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="user-name-display">Account</span>
+                            <i class="fas fa-chevron-down" style="font-size:.7rem;"></i>
+                        </button>
+                        <div id="user-dropdown" style="display:none;position:absolute;right:0;top:calc(100% + 10px);background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.15);min-width:180px;z-index:9999;overflow:hidden;">
+                            <div style="padding:14px 16px;border-bottom:1px solid #f0f0f0;background:#f8faff;">
+                                <div style="font-size:.78rem;color:#888;">Signed in as</div>
+                                <div id="dropdown-email" style="font-size:.85rem;font-weight:600;color:#333;margin-top:2px;word-break:break-all;"></div>
+                            </div>
+                            <a href="#" onclick="doLogout()" style="display:flex;align-items:center;gap:10px;padding:12px 16px;color:#e63946;text-decoration:none;font-size:.9rem;font-weight:500;transition:background .15s;" onmouseover="this.style.background='#fff5f5'" onmouseout="this.style.background='transparent'">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Mental Health Assessment</h1>
+                <p>Answer honestly — all responses are private and used only for your assessment</p>
+            </div>
+
+            <div class="mh-form">
+
+                <!-- Sleep Hours -->
+                <div class="slider-group">
+                    <label>Sleep Hours per Night <span id="val_sleep">6</span> hrs</label>
+                    <input type="range" id="sleep_hours" min="2" max="12" step="0.5" value="6" oninput="document.getElementById('val_sleep').textContent=this.value">
+                    <div class="slider-hints"><span>2h (Very Low)</span><span>7h (Ideal)</span><span>12h (Max)</span></div>
+                </div>
+
+                <!-- Stress Level -->
+                <div class="slider-group">
+                    <label>Stress Level <span id="val_stress">5</span>/10</label>
+                    <input type="range" id="stress_level" min="1" max="10" value="5" oninput="document.getElementById('val_stress').textContent=this.value">
+                    <div class="slider-hints"><span>1 (None)</span><span>5 (Moderate)</span><span>10 (Extreme)</span></div>
+                </div>
+
+                <!-- Work Pressure -->
+                <div class="slider-group">
+                    <label>Work / Study Pressure <span id="val_work">5</span>/10</label>
+                    <input type="range" id="work_pressure" min="1" max="10" value="5" oninput="document.getElementById('val_work').textContent=this.value">
+                    <div class="slider-hints"><span>1 (Very Low)</span><span>5 (Moderate)</span><span>10 (Overwhelming)</span></div>
+                </div>
+
+                <!-- Social Support -->
+                <div class="slider-group">
+                    <label>Social Support (friends/family) <span id="val_social">5</span>/10</label>
+                    <input type="range" id="social_support" min="1" max="10" value="5" oninput="document.getElementById('val_social').textContent=this.value">
+                    <div class="slider-hints"><span>1 (Isolated)</span><span>5 (Some)</span><span>10 (Very Supported)</span></div>
+                </div>
+
+                <!-- Exercise Days -->
+                <div class="slider-group">
+                    <label>Exercise Days per Week <span id="val_ex">2</span> days</label>
+                    <input type="range" id="exercise_days" min="0" max="7" value="2" oninput="document.getElementById('val_ex').textContent=this.value">
+                    <div class="slider-hints"><span>0 (Never)</span><span>3-4 (Recommended)</span><span>7 (Daily)</span></div>
+                </div>
+
+                <!-- Screen Time -->
+                <div class="slider-group">
+                    <label>Daily Screen Time <span id="val_screen">5</span> hrs</label>
+                    <input type="range" id="screen_time" min="1" max="14" step="0.5" value="5" oninput="document.getElementById('val_screen').textContent=this.value">
+                    <div class="slider-hints"><span>1h</span><span>Recommended: &lt;4h leisure</span><span>14h</span></div>
+                </div>
+
+                <!-- Anxiety Score -->
+                <div class="slider-group">
+                    <label>Anxiety Level <span id="val_anx">5</span>/10</label>
+                    <input type="range" id="anxiety_score" min="1" max="10" value="5" oninput="document.getElementById('val_anx').textContent=this.value">
+                    <div class="slider-hints"><span>1 (Calm)</span><span>5 (Noticeable)</span><span>10 (Panic-level)</span></div>
+                </div>
+
+                <!-- Mood Score -->
+                <div class="slider-group">
+                    <label>Overall Mood <span id="val_mood">5</span>/10</label>
+                    <input type="range" id="mood_score" min="1" max="10" value="5" oninput="document.getElementById('val_mood').textContent=this.value">
+                    <div class="slider-hints"><span>1 (Very Low)</span><span>5 (Average)</span><span>10 (Excellent)</span></div>
+                </div>
+
+                <button class="btn btn-primary" id="assessBtn" onclick="assessMentalHealth()">
+                    <i class="fas fa-brain"></i> Complete Assessment
+                </button>
+
+                <div id="mh-results" style="display:none;margin-top:28px"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand"><i class="fas fa-heartbeat"></i><span>HealthSpectrum</span></div>
+                    <p>Your comprehensive health companion.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="symptoms.html">Disease Identifier</a></li>
+                        <li><a href="MH.html">Mental Health</a></li>
+                        <li><a href="Diet and Exercise.html">Diet & Exercise</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <p>Mental Health Helpline (Pakistan):</p>
+                    <p class="emergency-number">0317-4288665</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HealthSpectrum - University Final Year Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+async function assessMentalHealth() {
+    const btn = document.getElementById('assessBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Assessing...';
+
+    const payload = {
+        sleep_hours:    parseFloat(document.getElementById('sleep_hours').value),
+        stress_level:   parseInt(document.getElementById('stress_level').value),
+        work_pressure:  parseInt(document.getElementById('work_pressure').value),
+        social_support: parseInt(document.getElementById('social_support').value),
+        exercise_days:  parseInt(document.getElementById('exercise_days').value),
+        screen_time:    parseFloat(document.getElementById('screen_time').value),
+        anxiety_score:  parseInt(document.getElementById('anxiety_score').value),
+        mood_score:     parseInt(document.getElementById('mood_score').value),
+    };
+
+    try {
+        const res = await fetch('/predict_mental', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(payload)
+        });
+        const d = await res.json();
+        if (!d.success) throw new Error(d.error);
+
+        const colors = {
+            Normal:   { bg: 'linear-gradient(135deg,#2d6a4f,#40916c)', bar: '#52b788' },
+            Mild:     { bg: 'linear-gradient(135deg,#e9c46a,#f4a261)', bar: '#f4a261' },
+            Moderate: { bg: 'linear-gradient(135deg,#e76f51,#d62828)', bar: '#e76f51' },
+            Severe:   { bg: 'linear-gradient(135deg,#9d0208,#6a040f)',  bar: '#9d0208' },
+        };
+        const col = colors[d.prediction] || colors.Normal;
+
+        const probDist = d.probability_distribution || {};
+        const probBars = Object.entries(probDist)
+            .sort((a,b) => b[1]-a[1])
+            .map(([label, pct]) => `
+                <div class="prob-bar">
+                    <div class="lbl"><span>${label}</span><span><strong>${pct}%</strong></span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${colors[label]?.bar||'#4361ee'}"></div></div>
+                </div>`).join('');
+
+        const riskHTML = (d.risk_factors || []).length > 0
+            ? `<div class="result-card" style="background:#fff3cd;border:1px solid #ffc107">
+                <h4 style="color:#856404"><i class="fas fa-exclamation-triangle"></i> Risk Factors Identified</h4>
+                <ul style="margin:0;padding-left:18px">
+                    ${(d.risk_factors||[]).map(r=>`<li style="margin-bottom:6px;font-size:.9rem">${r}</li>`).join('')}
+                </ul>
+               </div>` : '';
+
+        const recsHTML = (d.recommendations || [])
+            .map(r => `<div class="rec-item"><i class="fas fa-check-circle rec-icon"></i><span>${r}</span></div>`)
+            .join('');
+
+        const resourcesHTML = (d.resources || [])
+            .map(r => `<span class="tag" style="background:#e8f4ff;color:#4361ee">${r}</span>`)
+            .join('');
+
+        const urgentHTML = d.urgent ? `
+            <div class="urgent-alert">
+                <i class="fas fa-exclamation-circle"></i>
+                <strong> Urgent:</strong> Please seek professional mental health support immediately.
+                Your wellbeing matters — you don't have to face this alone.
+            </div>` : '';
+
+        document.getElementById('mh-results').style.display = 'block';
+        document.getElementById('mh-results').innerHTML = `
+
+            <div class="result-card" style="background:${col.bg};color:#fff;padding:22px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+                    <div>
+                        <div style="font-size:.85rem;opacity:.8;margin-bottom:4px">ASSESSMENT RESULT</div>
+                        <div style="font-size:2rem;font-weight:700">${d.prediction}</div>
+                        <div style="font-size:.9rem;opacity:.85;margin-top:4px">${d.description||''}</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div style="font-size:.8rem;opacity:.75">Confidence</div>
+                        <div style="font-size:2rem;font-weight:700">${d.confidence}%</div>
+                        <div style="font-size:.85rem;opacity:.8">Wellness Score: ${d.score}</div>
+                    </div>
+                </div>
+                <div style="margin-top:14px;font-size:.95rem;background:rgba(255,255,255,.15);border-radius:8px;padding:10px 14px">
+                    ${d.summary||''}
+                </div>
+            </div>
+
+            ${urgentHTML}
+            ${riskHTML}
+
+            <div class="result-card" style="background:#f8faff;border:1px solid #dde3f0">
+                <h4 style="color:#4361ee"><i class="fas fa-chart-pie"></i> Probability Breakdown</h4>
+                ${probBars}
+            </div>
+
+            <div class="result-card" style="background:#f8faff;border:1px solid #dde3f0">
+                <h4 style="color:#4361ee"><i class="fas fa-clipboard-check"></i> Personalised Recommendations</h4>
+                ${recsHTML}
+            </div>
+
+            ${resourcesHTML ? `<div class="result-card" style="background:#f8faff;border:1px solid #dde3f0">
+                <h4 style="color:#4361ee"><i class="fas fa-hands-helping"></i> Resources & Support</h4>
+                <div>${resourcesHTML}</div>
+            </div>` : ''}
+
+            <div style="padding:12px 16px;background:#f8faff;border-radius:10px;font-size:.82rem;color:#888;text-align:center">
+                <i class="fas fa-robot"></i> AI estimate only — not a clinical diagnosis. Consult a mental health professional for proper evaluation.
+            </div>`;
+
+    } catch (err) {
+        alert('Could not connect to backend. Make sure app.py is running.\n\nError: ' + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-brain"></i> Complete Assessment';
+    }
+}
+</script>
+
+<script>
+// ===== AUTH NAV =====
+(function() {
+    var loggedIn = localStorage.getItem('hs_logged_in') || sessionStorage.getItem('hs_logged_in');
+    var email = localStorage.getItem('hs_user_email') || sessionStorage.getItem('hs_user_email') || '';
+    function applyAuth() {
+        var loginLink = document.getElementById('login-nav-link');
+        var userMenu  = document.getElementById('user-menu');
+        if (!loginLink || !userMenu) return;
+        if (loggedIn) {
+            loginLink.style.display = 'none';
+            userMenu.style.display  = 'block';
+            var name = email ? email.split('@')[0] : 'Account';
+            name = name.charAt(0).toUpperCase() + name.slice(1);
+            var nameEl  = document.getElementById('user-name-display');
+            var emailEl = document.getElementById('dropdown-email');
+            if (nameEl)  nameEl.textContent  = name;
+            if (emailEl) emailEl.textContent = email;
+        } else {
+            loginLink.style.display = 'inline-flex';
+            userMenu.style.display  = 'none';
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyAuth);
+    } else {
+        applyAuth();
+    }
+})();
+function toggleUserDropdown() {
+    var dd = document.getElementById('user-dropdown');
+    if (dd) dd.style.display = (dd.style.display === 'none' || dd.style.display === '') ? 'block' : 'none';
+}
+document.addEventListener('click', function(e) {
+    var btn = document.getElementById('user-btn');
+    var dd  = document.getElementById('user-dropdown');
+    if (dd && btn && !btn.contains(e.target) && !dd.contains(e.target)) {
+        dd.style.display = 'none';
+    }
+});
+function doLogout() {
+    localStorage.removeItem('hs_logged_in');
+    localStorage.removeItem('hs_user_email');
+    sessionStorage.removeItem('hs_logged_in');
+    sessionStorage.removeItem('hs_user_email');
+    window.location.href = 'index.html';
+}
+// ===== END AUTH NAV =====
+</script>
+</body>
+</html>
